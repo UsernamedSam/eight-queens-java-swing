@@ -1,0 +1,339 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ */
+import java.awt.Color;
+import java.awt.GridLayout;
+import java.awt.Font;
+import javax.swing.BorderFactory;
+import javax.swing.JLabel;
+import java.awt.Dimension;
+/**
+ *
+ * @author karensubia
+ */
+public class Ventana extends javax.swing.JFrame {
+    
+    private static final java.util.logging.Logger logger = 
+            java.util.logging.Logger.getLogger(Ventana.class.getName());
+    
+    private JLabel[][] casillas = new JLabel[8][8];
+    private Tablero tablero;
+    private Algoritmo8Reinas algoritmo;
+    private int solucionActual = 0;
+
+    public Ventana(Tablero tablero, Algoritmo8Reinas algoritmo) {
+        initComponents();
+        
+        panelTablero.setLayout(new GridLayout(8, 8));
+        panelLetras.setLayout(new GridLayout(1, 8));
+        panelNumeros.setLayout(new GridLayout(8, 1));
+        
+        crearTablero();
+        crearLetras();
+        crearNumeros();
+        
+        btnAnterior.setEnabled(false);
+        btnSiguiente.setEnabled(false);
+        
+        this.tablero = tablero;
+        this.algoritmo = algoritmo;
+    }
+    
+    private void crearTablero(){
+     
+        for(int i = 0; i < casillas.length; i++){
+            for(int j = 0; j < casillas[i].length; j++){
+                 casillas[i][j] = new JLabel();
+                 casillas[i][j].setPreferredSize(new Dimension(50, 50));
+                 casillas[i][j].setFont(new Font("Serif", Font.BOLD, 36));
+                 
+                 casillas[i][j].setHorizontalAlignment(JLabel.CENTER);
+                 casillas[i][j].setBorder(
+                    BorderFactory.createLineBorder(Color.BLACK)
+                 );
+                 casillas[i][j].setOpaque(true);
+                 if((i + j) % 2 == 0){
+                     casillas[i][j].setBackground(Color.WHITE);
+                     casillas[i][j].setForeground(Color.BLACK);
+                 }else{
+                     casillas[i][j].setBackground(new Color(230, 220, 255));
+                     casillas[i][j].setForeground(Color.BLACK);
+                 }
+                 
+                 panelTablero.add(casillas[i][j]);
+            }
+        }
+    }
+    
+    
+    private void actualizarTablero(int[][] solucion) {
+
+        for (int i = 0; i < 8; i++) {
+            for (int j = 0; j < 8; j++) {
+                if(solucion[i][j] == 1){
+                casillas[i][j].setText("♛");
+                }else{
+                casillas[i][j].setText("");
+                }
+            }   
+        }
+        panelTablero.repaint();
+    }
+    
+    private void crearLetras(){
+        String[] letras = {"A", "B", "C", "D", "E", "F", "G", "H"};
+        
+        for(int i = 0; i < 8; i++){
+            JLabel lbl = new JLabel(letras[i]);
+            
+            lbl.setHorizontalAlignment(JLabel.CENTER);
+            lbl.setFont(new Font("Arial", Font.BOLD, 18));
+            panelLetras.setPreferredSize(new Dimension(400, 30));
+            lbl.setPreferredSize(new Dimension(50,50));
+            
+            panelLetras.add(lbl);
+        }
+        
+    }
+    
+    private void crearNumeros(){
+        for(int i = 8; i >= 1; i--){
+            JLabel lbl = new JLabel(String.valueOf(i));
+            
+            lbl.setHorizontalAlignment(JLabel.CENTER);
+            lbl.setFont(new Font("Arial", Font.BOLD, 18));
+            panelNumeros.setPreferredSize(new Dimension(30, 400));
+            lbl.setPreferredSize(new Dimension(50,50));
+            
+            panelNumeros.add(lbl);
+        }
+        
+    }
+    
+    private void actualizarBotones(){
+        btnAnterior.setEnabled(solucionActual > 0);
+        
+        btnSiguiente.setEnabled(solucionActual < algoritmo.cantidadSoluciones() -1);
+    }
+    
+    private void actualizarTitulo(){
+        lblTitulo.setFont(new Font("Arial", Font.PLAIN, 14));
+        lblTitulo.setText(
+                "Problema de las 8 Reinas - Solucion "
+                + (solucionActual + 1)
+                + " de "
+                + algoritmo.cantidadSoluciones()
+        );
+    }
+    
+    private String obtenerNotacion(int[][] solucion){
+        StringBuilder posiciones =  new StringBuilder("Posiciones: ");
+        
+        for(int columna = 0; columna < 8; columna++){
+            for(int fila = 0; fila < 8; fila++){
+                if(solucion[fila][columna] == 1){
+                    char letra = (char)('a' + columna);
+                    int numero = 8 - fila;
+                    
+                    posiciones.append(letra).append(numero).append(" ");
+                    
+                    break;
+                }
+            }
+        }
+        return posiciones.toString();
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        panelTablero = new javax.swing.JPanel();
+        btnResolver = new javax.swing.JButton();
+        lblTitulo = new javax.swing.JLabel();
+        btnSiguiente = new javax.swing.JButton();
+        btnAnterior = new javax.swing.JButton();
+        panelLetras = new javax.swing.JPanel();
+        panelNumeros = new javax.swing.JPanel();
+        lblPosiciones = new javax.swing.JLabel();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        javax.swing.GroupLayout panelTableroLayout = new javax.swing.GroupLayout(panelTablero);
+        panelTablero.setLayout(panelTableroLayout);
+        panelTableroLayout.setHorizontalGroup(
+            panelTableroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 401, Short.MAX_VALUE)
+        );
+        panelTableroLayout.setVerticalGroup(
+            panelTableroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 375, Short.MAX_VALUE)
+        );
+
+        btnResolver.setText("Resolver");
+        btnResolver.addActionListener(this::btnResolverActionPerformed);
+
+        lblTitulo.setBackground(new java.awt.Color(204, 102, 255));
+        lblTitulo.setText("Problema de las 8 Reinas");
+
+        btnSiguiente.setText("Siguiente");
+        btnSiguiente.addActionListener(this::btnSiguienteActionPerformed);
+
+        btnAnterior.setText("Anterior");
+        btnAnterior.addActionListener(this::btnAnteriorActionPerformed);
+
+        javax.swing.GroupLayout panelLetrasLayout = new javax.swing.GroupLayout(panelLetras);
+        panelLetras.setLayout(panelLetrasLayout);
+        panelLetrasLayout.setHorizontalGroup(
+            panelLetrasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 478, Short.MAX_VALUE)
+        );
+        panelLetrasLayout.setVerticalGroup(
+            panelLetrasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 59, Short.MAX_VALUE)
+        );
+
+        javax.swing.GroupLayout panelNumerosLayout = new javax.swing.GroupLayout(panelNumeros);
+        panelNumeros.setLayout(panelNumerosLayout);
+        panelNumerosLayout.setHorizontalGroup(
+            panelNumerosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 55, Short.MAX_VALUE)
+        );
+        panelNumerosLayout.setVerticalGroup(
+            panelNumerosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 413, Short.MAX_VALUE)
+        );
+
+        lblPosiciones.setText("Soluciones: ");
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(31, 31, 31)
+                        .addComponent(panelNumeros, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(panelLetras, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(panelTablero, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(86, 86, 86)
+                                .addComponent(btnAnterior)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnResolver)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnSiguiente))))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(82, 82, 82)
+                        .addComponent(lblPosiciones))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(117, 117, 117)
+                        .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 400, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(115, Short.MAX_VALUE))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(lblTitulo, javax.swing.GroupLayout.DEFAULT_SIZE, 65, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
+                .addComponent(panelLetras, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(panelTablero, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnResolver)
+                            .addComponent(btnSiguiente)
+                            .addComponent(btnAnterior)))
+                    .addComponent(panelNumeros, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(9, 9, 9)
+                .addComponent(lblPosiciones)
+                .addGap(7, 7, 7))
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void btnResolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnResolverActionPerformed
+        // TODO add your handling code here:
+        algoritmo.resolverTodas();
+        solucionActual = 0;
+        actualizarTablero(algoritmo.obtenerSolucion(solucionActual));
+        
+        lblPosiciones.setText(obtenerNotacion(algoritmo.obtenerSolucion(solucionActual)));
+        
+        System.out.println("Total de soluciones: " + algoritmo.cantidadSoluciones());
+        
+        btnResolver.setEnabled(false);
+        actualizarBotones();
+        actualizarTitulo();
+    }//GEN-LAST:event_btnResolverActionPerformed
+
+    private void btnAnteriorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnteriorActionPerformed
+        // TODO add your handling code here:
+        if(solucionActual > 0){
+            solucionActual--;
+            actualizarTablero(algoritmo.obtenerSolucion(solucionActual));
+            lblPosiciones.setText(obtenerNotacion(algoritmo.obtenerSolucion(solucionActual)));
+            actualizarTitulo();
+        }
+        actualizarBotones();
+    }//GEN-LAST:event_btnAnteriorActionPerformed
+
+    private void btnSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSiguienteActionPerformed
+        // TODO add your handling code here:
+        if(solucionActual < algoritmo.cantidadSoluciones() -1){
+            solucionActual++;       
+            actualizarTablero(algoritmo.obtenerSolucion(solucionActual));
+            lblPosiciones.setText(obtenerNotacion(algoritmo.obtenerSolucion(solucionActual)));
+            actualizarTitulo();
+        }
+        
+        actualizarBotones();        
+    }//GEN-LAST:event_btnSiguienteActionPerformed
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+
+    java.awt.EventQueue.invokeLater(() -> {
+
+        Tablero tablero = new Tablero();
+
+        Algoritmo8Reinas algoritmo =
+                new Algoritmo8Reinas(tablero);
+
+        Ventana ventana =
+                new Ventana(tablero, algoritmo);
+
+        ventana.setVisible(true);
+
+    });
+
+}
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAnterior;
+    private javax.swing.JButton btnResolver;
+    private javax.swing.JButton btnSiguiente;
+    private javax.swing.JLabel lblPosiciones;
+    private javax.swing.JLabel lblTitulo;
+    private javax.swing.JPanel panelLetras;
+    private javax.swing.JPanel panelNumeros;
+    private javax.swing.JPanel panelTablero;
+    // End of variables declaration//GEN-END:variables
+}
